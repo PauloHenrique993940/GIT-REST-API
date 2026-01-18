@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub Advanced Analytics</title>
+    <link rel="stylesheet" href="./src/css/main.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>GitHub <span>Insight</span> Pro</h1>
+            <div class="search-box">
+                <input type="text" id="username" placeholder="Usuário do GitHub...">
+                <button onclick="fetchAllData()">Analisar Tudo</button>
+            </div>
+        </header>
+
+        <section id="stats-summary" class="stats-grid hidden"></section>
+
+        <nav id="controls" class="button-panel hidden">
+            <button class="btn-action" onclick="renderSection('profile')">👤 Perfil</button>
+            <button class="btn-action" onclick="renderSection('repos')">📂 Repositórios</button>
+            <button class="btn-action" onclick="renderSection('languages')">📊 Linguagens</button>
+            <button class="btn-action" onclick="renderSection('commits')">📝 Atividade</button>
+            <button class="btn-action" onclick="renderSection('orgs')">🏢 Orgs</button>
+        </nav>
+
+        <main id="content">
+            <div id="loader" class="hidden">
+                <div class="spinner"></div>
+            </div>
+            <div id="display-area">
+                <p class="welcome-msg">Aguardando busca...</p>
+            </div>
+        </main>
+    </div>
+    <script src="./src/js/script.js"></script>
+</body>
+</html>
